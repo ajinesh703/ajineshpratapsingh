@@ -14,7 +14,8 @@ import {
   Check,
   ArrowUpRight,
   MapPin,
-  Calendar
+  Calendar,
+  Shield
 } from 'lucide-react';
 
 // --- CountUp Component for Gestalt-driven Numeric Stats ---
@@ -220,6 +221,10 @@ export default function PortfolioApp() {
                   <MapPin className="w-3 h-3 text-[var(--accent-color)]" />
                   <span>Ayodhya, UP, India</span>
                 </div>
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/35 shadow-[0_0_20px_rgba(245,158,11,0.12)]">
+                  <Shield className="w-3.5 h-3.5 text-amber-400 fill-amber-400/20" />
+                  <span>LeetCode Guardian</span>
+                </div>
               </div>
 
               {/* Centered Profile Portrait */}
@@ -304,41 +309,54 @@ export default function PortfolioApp() {
         </motion.div>
 
         {/* ======================================================
-            SECTION 2: KEY STATS / PROOF POINTS
-            (Similarity: All 4 stat cards share uniform metrics format)
-            (Common Region: Explicit statistical quadrant)
+            SECTION 2: HIGHLIGHTS / KEY PROOF POINTS
             ====================================================== */}
-        <motion.div variants={itemVariants} className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-          <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
-            <span className="text-xs font-mono text-[var(--accent-color)] uppercase tracking-wider mb-2">Problem Solving</span>
-            <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-1">
-              <CountUp end={1100} suffix="+" />
-            </div>
-            <span className="text-xs text-[var(--text-muted)]">LeetCode DSA & System Problems</span>
+        <motion.div variants={itemVariants} className="space-y-4">
+          <div className="flex items-center justify-between px-1">
+            <span className="text-xs font-mono uppercase tracking-widest text-[var(--text-subtle)]">
+              // highlights
+            </span>
           </div>
 
-          <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
-            <span className="text-xs font-mono text-[var(--emerald-accent)] uppercase tracking-wider mb-2">Open Source</span>
-            <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-1">
-              <CountUp end={4000} suffix="+" />
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+            <div className="glass-card rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden border-amber-400/20">
+              <div className="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-amber-500/10 blur-2xl pointer-events-none" />
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="text-xs font-mono text-[var(--accent-color)] uppercase tracking-wider">LeetCode</span>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold text-amber-300 bg-amber-500/10 border border-amber-400/35">
+                  <Shield className="w-2.5 h-2.5 text-amber-400 fill-amber-400/25" />
+                  Guardian
+                </span>
+              </div>
+              <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-1">
+                <CountUp end={1100} suffix="+" />
+              </div>
+              <span className="text-xs text-[var(--text-muted)]">LeetCode Guardian · DSA &amp; System Problems</span>
             </div>
-            <span className="text-xs text-[var(--text-muted)]">GitHub Contributions & Merged PRs</span>
-          </div>
 
-          <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
-            <span className="text-xs font-mono text-[var(--accent-color)] uppercase tracking-wider mb-2">Model Accuracy</span>
-            <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-1">
-              96.14%
+            <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
+              <span className="text-xs font-mono text-[var(--emerald-accent)] uppercase tracking-wider mb-2">Open Source</span>
+              <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-1">
+                <CountUp end={4000} suffix="+" />
+              </div>
+              <span className="text-xs text-[var(--text-muted)]">GitHub Contributions &amp; Merged PRs</span>
             </div>
-            <span className="text-xs text-[var(--text-muted)]">MobileNetV2 Crop Diagnostics</span>
-          </div>
 
-          <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
-            <span className="text-xs font-mono text-[var(--emerald-accent)] uppercase tracking-wider mb-2">Internships</span>
-            <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-1">
-              3
+            <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
+              <span className="text-xs font-mono text-[var(--accent-color)] uppercase tracking-wider mb-2">Model Accuracy</span>
+              <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-1">
+                96.14%
+              </div>
+              <span className="text-xs text-[var(--text-muted)]">MobileNetV2 Crop Diagnostics</span>
             </div>
-            <span className="text-xs text-[var(--text-muted)]">Industry & Research Internships</span>
+
+            <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
+              <span className="text-xs font-mono text-[var(--emerald-accent)] uppercase tracking-wider mb-2">Internships</span>
+              <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-1">
+                3
+              </div>
+              <span className="text-xs text-[var(--text-muted)]">Industry &amp; Research Internships</span>
+            </div>
           </div>
         </motion.div>
 
@@ -760,9 +778,12 @@ export default function PortfolioApp() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[var(--card-border)] flex items-center justify-between text-xs">
-              <span className="text-[var(--text-subtle)]">LeetCode Ranking:</span>
-              <span className="font-mono font-bold text-[var(--accent-color)]">1100+ Solved</span>
+            <div className="pt-4 border-t border-[var(--card-border)] flex items-center justify-between text-xs gap-2">
+              <span className="text-[var(--text-subtle)]">LeetCode Badge:</span>
+              <span className="inline-flex items-center gap-1.5 font-mono font-bold text-amber-300">
+                <Shield className="w-3.5 h-3.5 text-amber-400 fill-amber-400/20" />
+                Guardian · 1100+ Solved
+              </span>
             </div>
           </div>
 
