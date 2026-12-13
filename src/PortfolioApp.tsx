@@ -329,7 +329,7 @@ export default function PortfolioApp() {
                 </span>
               </div>
               <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-1">
-                <CountUp end={1100} suffix="+" />
+                <CountUp end={1400} suffix="+" />
               </div>
               <span className="text-xs text-[var(--text-muted)]">LeetCode Guardian · DSA &amp; System Problems</span>
             </div>
@@ -337,7 +337,7 @@ export default function PortfolioApp() {
             <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
               <span className="text-xs font-mono text-[var(--emerald-accent)] uppercase tracking-wider mb-2">Open Source</span>
               <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-1">
-                <CountUp end={4000} suffix="+" />
+                <CountUp end={4500} suffix="+" />
               </div>
               <span className="text-xs text-[var(--text-muted)]">GitHub Contributions &amp; Merged PRs</span>
             </div>
@@ -353,7 +353,7 @@ export default function PortfolioApp() {
             <div className="glass-card rounded-2xl p-6 flex flex-col justify-between">
               <span className="text-xs font-mono text-[var(--emerald-accent)] uppercase tracking-wider mb-2">Internships</span>
               <div className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-1">
-                3
+                6
               </div>
               <span className="text-xs text-[var(--text-muted)]">Industry &amp; Research Internships</span>
             </div>
