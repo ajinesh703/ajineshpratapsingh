@@ -3,8 +3,6 @@ import { motion } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import { 
   Mail, 
-  Sun, 
-  Moon, 
   BookOpen, 
   Briefcase, 
   Code, 
@@ -111,19 +109,7 @@ const TiltCard: React.FC<{ children: React.ReactNode; className?: string }> = ({
 };
 
 export default function PortfolioApp() {
-  // Theme state
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    const saved = localStorage.getItem('portfolio-theme');
-    if (saved === 'light' || saved === 'dark') return saved;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  });
-
   const [copiedEmail, setCopiedEmail] = useState(false);
-
-  useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('portfolio-theme', theme);
-  }, [theme]);
 
   const copyEmail = () => {
     navigator.clipboard.writeText('ajineshpratap@gmail.com');
@@ -156,20 +142,21 @@ export default function PortfolioApp() {
   };
 
   return (
-    <div className="relative min-h-screen py-10 md:py-16 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto z-10 selection:bg-indigo-500/30 selection:text-indigo-200">
+    <div id="top" className="relative min-h-screen bg-black py-8 md:py-14 px-4 sm:px-6 md:px-8 max-w-7xl mx-auto z-10 selection:bg-indigo-500/30 selection:text-white">
       
-      {/* Figure-Ground: Atmospheric background lighting */}
-      <div className="absolute inset-0 -z-20 overflow-hidden pointer-events-none">
-        <div className="absolute top-[8%] left-[8%] w-[450px] h-[450px] rounded-full bg-[var(--blob-1)] blur-[120px] animate-mesh-drift" />
-        <div className="absolute top-[45%] right-[10%] w-[520px] h-[520px] rounded-full bg-[var(--blob-2)] blur-[140px] animate-mesh-drift-reverse" />
-        <div className="absolute bottom-[10%] left-[20%] w-[380px] h-[380px] rounded-full bg-[var(--blob-3)] blur-[110px] animate-mesh-drift" />
+      {/* Pure Black Atmospheric Backdrop */}
+      <div className="fixed inset-0 -z-30 bg-black pointer-events-none" />
+      <div className="fixed inset-0 -z-20 overflow-hidden pointer-events-none">
+        <div className="absolute top-[5%] left-[12%] w-[440px] h-[440px] rounded-full bg-[var(--blob-1)] blur-[140px] animate-mesh-drift" />
+        <div className="absolute top-[42%] right-[10%] w-[520px] h-[520px] rounded-full bg-[var(--blob-2)] blur-[150px] animate-mesh-drift-reverse" />
+        <div className="absolute bottom-[8%] left-[25%] w-[380px] h-[380px] rounded-full bg-[var(--blob-3)] blur-[130px] animate-mesh-drift" />
       </div>
 
       {/* Tactile Texture Overlay */}
-      <div className="absolute inset-0 -z-10 noise-overlay opacity-30 pointer-events-none" />
+      <div className="fixed inset-0 -z-10 noise-overlay opacity-40 pointer-events-none" />
 
       {/* ========================================================
-          1. NAVIGATION BAR — Gestalt Proximity & Common Region
+          1. NAVIGATION BAR
           ======================================================== */}
       <motion.nav 
         initial={{ opacity: 0, y: -10 }}
@@ -191,37 +178,22 @@ export default function PortfolioApp() {
           </span>
         </div>
 
-        <div className="flex items-center gap-3">
-          {/* Quick Contact Link */}
+        <div className="flex items-center gap-2.5">
+          <a 
+            href="#projects" 
+            className="hidden sm:inline-flex text-xs font-mono px-3 py-1.5 rounded-lg border border-transparent hover:border-[var(--card-border-hover)] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+          >
+            projects
+          </a>
           <a 
             href="#contact" 
-            className="hidden sm:inline-flex text-xs font-mono px-3 py-1.5 rounded-lg border border-[var(--card-border)] hover:border-[var(--card-border-hover)] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-colors"
+            className="inline-flex text-xs font-mono px-3.5 py-1.5 rounded-lg border border-[var(--card-border)] bg-[var(--card-bg-subtle)] hover:border-[var(--card-border-hover)] text-[var(--text-main)] hover:text-[var(--accent-hover)] transition-colors"
           >
             contact
           </a>
-
-          {/* Theme Toggle */}
-          <button 
-            onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            className="flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--card-border)] bg-[var(--card-bg-subtle)] hover:border-[var(--card-border-hover)] text-[var(--text-muted)] hover:text-[var(--text-main)] transition-all cursor-pointer"
-            aria-label="Toggle theme"
-          >
-            {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-amber-400" />
-            ) : (
-              <Moon className="w-4 h-4 text-indigo-500" />
-            )}
-          </button>
         </div>
       </motion.nav>
 
-      {/* ========================================================
-          MAIN GESTALT LAYOUT GRID
-          - Proximity: tightly organized items
-          - Similarity: identical card structures & action buttons
-          - Common Region: explicit glass card boundaries
-          - Continuity: Eye flow from Hero -> Stats -> Exp -> Projects -> Skills -> Achievements -> Contact
-          ======================================================== */}
       <motion.div 
         variants={containerVariants}
         initial="hidden"
@@ -230,56 +202,75 @@ export default function PortfolioApp() {
       >
         
         {/* ======================================================
-            SECTION 1: HERO & PROFILE REGION
-            (Common Region: Unified Hero identity module)
-            (Continuity: Heading -> Description -> CTAs)
-            (Figure-Ground: High-contrast primary CTA)
+            SECTION 1: CENTERED HERO & PORTRAIT SHOWCASE
             ====================================================== */}
         <motion.div variants={itemVariants} className="w-full">
-          <TiltCard className="glass-card rounded-3xl p-8 sm:p-10 md:p-12 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-[var(--accent-glow)] rounded-bl-full filter blur-3xl opacity-50 pointer-events-none" />
+          <TiltCard className="glass-card rounded-3xl p-8 sm:p-12 md:p-14 relative overflow-hidden">
+            {/* Subtle radial spotlight behind center portrait */}
+            <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] bg-[var(--accent-glow)] rounded-full filter blur-[110px] opacity-80 pointer-events-none" />
             
-            <div className="relative z-10">
-              {/* Proximity: Availability Pill + University Badge */}
-              <div className="flex flex-wrap items-center gap-2.5 mb-6">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-[var(--emerald-accent)] bg-[var(--emerald-glow)] border border-[var(--emerald-accent)]/20">
+            <div className="relative z-10 flex flex-col items-center text-center">
+              {/* Top Badges */}
+              <div className="flex flex-wrap items-center justify-center gap-2.5 mb-8">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono text-[var(--emerald-accent)] bg-[var(--emerald-glow)] border border-[var(--emerald-accent)]/25">
                   <span className="w-2 h-2 rounded-full bg-[var(--emerald-accent)] animate-pulse" />
                   <span>Open for AI/ML & Full-Stack Roles</span>
                 </div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono text-[var(--text-subtle)] bg-[var(--card-bg-subtle)] border border-[var(--card-border)]">
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-mono text-[var(--text-muted)] bg-[var(--card-bg-subtle)] border border-[var(--card-border)]">
                   <MapPin className="w-3 h-3 text-[var(--accent-color)]" />
                   <span>Ayodhya, UP, India</span>
                 </div>
               </div>
 
-              {/* Continuity: Name & Clear Tagline */}
-              <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight text-[var(--text-main)] mb-4 leading-[1.06]">
-                Ajinesh Pratap <span className="text-[var(--accent-color)]">Singh</span>
+              {/* Centered Profile Portrait */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.92 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.55, ease: 'easeOut' }}
+                className="relative mb-8 group"
+              >
+                <div className="absolute -inset-3 rounded-[2.5rem] bg-gradient-to-tr from-indigo-500/25 via-purple-500/15 to-emerald-500/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                <div className="portrait-frame w-40 h-48 sm:w-48 sm:h-56 rounded-[2rem] overflow-hidden">
+                  <div className="relative w-full h-full rounded-[calc(2rem-2px)] overflow-hidden bg-black">
+                    <img
+                      src="/ajinesh-profile.jpg"
+                      alt="Ajinesh Pratap Singh"
+                      className="w-full h-full object-cover object-[50%_36%] transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 via-black/25 to-transparent pointer-events-none" />
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Stylish Display & Serif Typography */}
+              <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold tracking-tight text-white mb-3 leading-[1.04]">
+                Ajinesh Pratap{' '}
+                <span className="font-serif italic font-normal text-[var(--accent-color)] tracking-normal">
+                  Singh
+                </span>
               </h1>
               
-              <div className="text-lg sm:text-xl md:text-2xl font-display font-medium text-[var(--text-muted)] mb-4">
-                AI/ML Engineer & Full-Stack Developer
+              <div className="text-base sm:text-xl md:text-2xl font-display font-semibold tracking-wide text-zinc-300 mb-5">
+                AI/ML Engineer <span className="font-serif italic text-[var(--accent-color)] px-1">&amp;</span> Full-Stack Developer
               </div>
 
-              <p className="text-base sm:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-3xl mb-8">
-                B.Tech ECE undergraduate (2023–2027) at <strong className="text-[var(--text-main)] font-semibold">Dr. Ram Manohar Lohia Avadh University</strong>. Building production-ready AI/ML systems end-to-end — from semantic RAG architectures and deep learning classifiers to high-throughput web APIs.
+              <p className="text-sm sm:text-base md:text-lg text-[var(--text-muted)] font-normal leading-relaxed max-w-2xl mx-auto mb-9">
+                I ship AI/ML systems end-to-end — from RAG pipelines to production-ready full-stack apps. B.Tech ECE undergraduate (2023–2027) at <strong className="text-white font-semibold">Dr. Ram Manohar Lohia Avadh University</strong>.
               </p>
 
-              {/* Similarity: Standardized Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
-                {/* Figure-Ground: High-contrast Primary CTA */}
+              {/* Centered Action Buttons */}
+              <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1">
                 <a 
                   href="https://mathesis-rag.vercel.app" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="btn-primary-cta inline-flex items-center gap-2 px-6 py-3 rounded-xl font-medium text-sm"
+                  className="btn-primary-cta inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm"
                 >
                   <Sparkles className="w-4 h-4" />
-                  <span>Live Demo</span>
+                  <span>View Live Demo</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
 
-                {/* Similarity: Secondary Action Buttons with matching padding & typography */}
                 <a 
                   href="https://github.com/ajinesh703" 
                   target="_blank" 
@@ -304,7 +295,7 @@ export default function PortfolioApp() {
                   onClick={copyEmail}
                   className="btn-secondary-action inline-flex items-center gap-2 px-5 py-3 rounded-xl font-medium text-sm cursor-pointer"
                 >
-                  {copiedEmail ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+                  {copiedEmail ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                   <span>{copiedEmail ? 'Email Copied!' : 'Copy Email'}</span>
                 </button>
               </div>
@@ -356,7 +347,7 @@ export default function PortfolioApp() {
             (Common Region: Unified Timeline & Credentials container)
             (Proximity: Dates + Roles + Impact bullets tightly coupled)
             ====================================================== */}
-        <motion.div variants={itemVariants} className="space-y-6">
+        <motion.div id="experience" variants={itemVariants} className="space-y-6">
           <div className="flex items-center gap-3">
             <span className="p-2 rounded-xl bg-[var(--accent-glow)] text-[var(--accent-color)] border border-[var(--card-border-hover)]">
               <Briefcase className="w-5 h-5" />
@@ -490,7 +481,7 @@ export default function PortfolioApp() {
             (Common Region: Each project has self-contained elevation)
             (Figure-Ground: Prominent tags and GitHub links)
             ====================================================== */}
-        <motion.div variants={itemVariants} className="space-y-6">
+        <motion.div id="projects" variants={itemVariants} className="space-y-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <span className="p-2 rounded-xl bg-[var(--accent-glow)] text-[var(--accent-color)] border border-[var(--card-border-hover)]">
@@ -792,7 +783,7 @@ export default function PortfolioApp() {
                   Let's collaborate
                 </span>
                 <h2 className="text-3xl sm:text-4xl font-display font-bold text-[var(--text-main)] mb-4">
-                  Ready to build high-impact <span className="text-[var(--accent-color)]">AI systems</span>?
+                  Ready to build high-impact <span className="font-serif italic font-normal text-[var(--accent-color)]">AI systems</span>?
                 </h2>
                 <p className="text-sm sm:text-base text-[var(--text-muted)] leading-relaxed max-w-lg">
                   Whether you're looking for an AI/ML engineering intern, a full-stack developer, or open-source collaboration, my inbox is always open.
@@ -864,7 +855,7 @@ export default function PortfolioApp() {
             </div>
 
             <div className="mt-10 pt-6 border-t border-[var(--card-border)] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-[var(--text-subtle)]">
-              <div>© 2026 Ajinesh Pratap Singh · Crafted with Gestalt Principles</div>
+              <div>© 2026 Ajinesh Pratap Singh</div>
               <div className="flex items-center gap-4">
                 <a href="#top" className="hover:text-[var(--accent-color)] transition-colors">back to top ↑</a>
               </div>
