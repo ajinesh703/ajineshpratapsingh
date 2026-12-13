@@ -284,3 +284,29 @@ export function renderFooter(): string {
     </footer>
   `;
 }
+
+// ---- Corner Portfolio Avatar ----
+export function renderCornerPortfolioAvatar(): string {
+  return `
+    <a
+      href="/portfolio/"
+      class="corner-portfolio-avatar"
+      id="corner-portfolio-avatar"
+      aria-label="Open Ajinesh Pratap Singh Portfolio"
+      title="Open Portfolio"
+    >
+      <span class="corner-avatar-ring">
+        <span class="corner-avatar-inner">
+          <img
+            src="/ajinesh-profile.jpg"
+            alt="Ajinesh Pratap Singh"
+            class="corner-avatar-img"
+            loading="eager"
+          />
+        </span>
+      </span>
+      <span class="corner-avatar-status" aria-hidden="true"></span>
+      <span class="corner-avatar-label">portfolio ↗</span>
+    </a>
+  `;
+}

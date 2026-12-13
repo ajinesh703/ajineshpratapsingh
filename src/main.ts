@@ -16,6 +16,7 @@ import {
   renderPapersSection,
   renderNewsletter,
   renderFooter,
+  renderCornerPortfolioAvatar,
 } from './components';
 import { initInteractions } from './interactions';
 
@@ -44,6 +45,7 @@ function mountApp(): void {
     renderPapersSection(),
     renderNewsletter(),
     renderFooter(),
+    renderCornerPortfolioAvatar(),
     '<div id="chatbot-react-root"></div>',
   ].join('\n');
 
