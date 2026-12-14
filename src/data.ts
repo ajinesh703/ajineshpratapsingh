@@ -6,17 +6,17 @@
 import type { NewsArticle, ResearchItem, ResearchPaper } from './types';
 
 export const newsArticles: NewsArticle[] = [
-{
+ {
     id: 'news-featured',
-    title: 'Nvidia to Acquire Hugging Face for $11.9 Billion',
+    title: 'OpenAI Launches GPT-6.3 Astra with Persistent Reasoning Mode',
     excerpt:
-      'Nvidia agreed to buy Hugging Face in a deal combining roughly $11.9 billion in cash with about $1 billion in retention equity for staff. Hugging Face says its model hub will stay open to rival chipmakers and models, but the acquisition raises questions about how independent the open-source AI hub can remain under Nvidia ownership.',
-    category: 'Industry News',
-    date: 'Sep 4, 2026',
-    readTime: '3 min read',
+      'OpenAI introduced GPT-6.3 Astra, a new flagship model featuring a persistent mode that can work on complex problems for extended periods. The model supports direct audio and video processing and improvements in coding, software development, website creation, and long-running tasks. OpenAI says developer pricing remains unchanged while usage limits for paid ChatGPT plans have increased.',
+    category: 'Frontier Labs',
+    date: 'Dec 11, 2026',
+    readTime: '4 min read',
     featured: true,
-    icon: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/><path d="M12 8v5M12 16h.01"/></svg>`,
-    url: 'https://aiweekly.co/ai-news-today/edition/2026-09-04',
+    icon: `<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>`,
+    url: 'https://www.reuters.com/business/openai-unveils-gpt-63-astra-it-seeks-keep-pace-with-anthropic-2026-12-11/',
   },
   {
     id: 'news-2',
