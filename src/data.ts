@@ -20,15 +20,15 @@ export const newsArticles: NewsArticle[] = [
   },
   {
     id: 'news-2',
-    title: "OpenAI Ships GPT-6 Astra, Its First Model at the 'Critical' Cyber Threshold",
+    title: 'Anthropic CEO Admits AI Developers Do Not Fully Understand Their Models',
     excerpt:
-      'OpenAI began a limited rollout of GPT-6 Astra across paid ChatGPT plans, the API, Azure, and Bedrock. The model reportedly uses a "recurrent depth" architecture that loops tokens through the same layers repeatedly to reason in latent space rather than visible chain-of-thought, prompting safety researchers to flag concerns about reduced interpretability.',
-    category: 'Frontier Labs',
-    date: 'Sep 3, 2026',
+      'Anthropic CEO Dario Amodei discussed AI interpretability and safety during an interview with CBS 60 Minutes. He explained that modern AI models learn through complex self-organizing processes that developers cannot fully explain. His comments renewed discussions about transparency, unpredictable model behavior, and the challenges of ensuring AI systems remain safe as capabilities advance.',
+    category: 'AI Safety',
+    date: 'Dec 14, 2026',
     readTime: '4 min read',
     featured: false,
-    icon: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M8 8V6a4 4 0 0 1 8 0v2M9 13h.01M15 13h.01"/></svg>`,
-    url: 'https://aiweekly.co/ai-news-today/edition/2026-09-04',
+    icon: `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z"/><path d="M12 8v5M12 16h.01"/></svg>`,
+    url: 'https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/',
   },
   {
     id: 'news-3',
