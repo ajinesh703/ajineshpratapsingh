@@ -782,7 +782,7 @@ export default function PortfolioApp() {
               <span className="text-[var(--text-subtle)]">LeetCode Badge:</span>
               <span className="inline-flex items-center gap-1.5 font-mono font-bold text-amber-300">
                 <Shield className="w-3.5 h-3.5 text-amber-400 fill-amber-400/20" />
-                Guardian · 1100+ Solved
+                Guardian · 1400+ Solved
               </span>
             </div>
           </div>
