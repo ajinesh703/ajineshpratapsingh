@@ -57384,6 +57384,18 @@ export const researchPapers: ResearchPaper[] = [
     arxivUrl: 'https://arxiv.org/abs/2002.08791',
     pdfUrl: 'https://arxiv.org/pdf/2002.08791.pdf',
   },
+    {
+    id: 'paper-2025-4652',
+    title: 'What Are Bayesian Neural Network Posteriors Really Like?',
+    authors: 'Izmailov, Vikram, Hoffman, Wilson — New York University / Google Research',
+    abstract:
+      'Uses full-batch Hamiltonian Monte Carlo on modern networks to study exact posteriors and finds that deep ensembles approximate them better than standard approximate inference.',
+    year: 2021,
+    venue: 'ICML',
+    citations: '380+',
+    arxivUrl: 'https://arxiv.org/abs/2104.14421',
+    pdfUrl: 'https://arxiv.org/pdf/2104.14421.pdf',
+  },
 
 ];
 
